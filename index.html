@@ -1,0 +1,2027 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ's Petshop - Inventory Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="login-left">
+                    <div class="login-brand">
+                        <div class="brand-icon">
+                            <i class="fas fa-paw"></i>
+                        </div>
+                        <h1>DJ's Petshop</h1>
+                        <p>Inventory Management System</p>
+                    </div>
+                </div>
+                <div class="login-right">
+                    <div class="login-form-wrapper">
+                        <h2>Welcome Back</h2>
+                        <p class="login-subtitle">Sign in to your account</p>
+                        <div id="login-error" class="login-error" style="display:none;">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>Invalid email or password. Please try again.</span>
+                        </div>
+<form id="login-form" onsubmit="return handleLogin(event)">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" placeholder="Enter your password" required>
+                            </div>
+                            <div class="form-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox"> Remember me
+                                </label>
+                                <a href="#" class="forgot-link" onclick="showForgotHint(event)">Forgot Password?</a>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full" id="signin-btn">Sign In</button>
+                        </form>
+                        <div class="demo-credentials">
+                            <div class="demo-credentials-header">
+                                <i class="fas fa-info-circle"></i>
+                                <span>Demo Accounts</span>
+                            </div>
+                            <div class="demo-credential-row" onclick="fillCredentials('admin@djpetshop.com', 'admin123')">
+                                <span class="demo-role">Administrator</span>
+                                <span class="demo-details">admin@djpetshop.com</span>
+                                <button type="button" class="btn btn-sm btn-outline">Fill</button>
+                            </div>
+                            <div class="demo-credential-row" onclick="fillCredentials('cashier@djpetshop.com', 'cashier123')">
+                                <span class="demo-role">Cashier</span>
+                                <span class="demo-details">cashier@djpetshop.com</span>
+                                <button type="button" class="btn btn-sm btn-outline">Fill</button>
+                            </div>
+                            <div class="demo-credential-row" onclick="fillCredentials('inventory@djpetshop.com', 'inventory123')">
+                                <span class="demo-role">Inventory Staff</span>
+                                <span class="demo-details">inventory@djpetshop.com</span>
+                                <button type="button" class="btn btn-sm btn-outline">Fill</button>
+                            </div>
+                            <div id="forgot-hint" class="forgot-hint" style="display:none;">
+                                Use any demo account above. Passwords are: <strong>admin123</strong> / <strong>cashier123</strong> / <strong>inventory123</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Application -->
+        <div id="main-app" class="screen">
+            <!-- Sidebar -->
+            <aside id="sidebar">
+                <div class="sidebar-header">
+                    <div class="sidebar-brand">
+                        <i class="fas fa-paw"></i>
+                        <span>DJ's Petshop</span>
+                    </div>
+                    <button id="sidebar-toggle" class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                <div class="sidebar-user">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Admin User</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                </div>
+                <nav class="sidebar-nav" id="sidebar-nav">
+                    <div class="nav-section">
+                        <span class="nav-section-title">Main</span>
+                        <a href="#" class="nav-item active" data-page="dashboard">
+                            <i class="fas fa-th-large"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </div>
+                    <div class="nav-section">
+                        <span class="nav-section-title">Management</span>
+                        <a href="#" class="nav-item" data-page="products">
+                            <i class="fas fa-box"></i>
+                            <span>Products</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="categories">
+                            <i class="fas fa-tags"></i>
+                            <span>Categories</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="inventory">
+                            <i class="fas fa-warehouse"></i>
+                            <span>Inventory</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="suppliers">
+                            <i class="fas fa-truck"></i>
+                            <span>Suppliers</span>
+                        </a>
+                    </div>
+                    <div class="nav-section">
+                        <span class="nav-section-title">Sales</span>
+                        <a href="#" class="nav-item" data-page="pos">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Point of Sale</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="sales-history">
+                            <i class="fas fa-history"></i>
+                            <span>Sales History</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="receipts">
+                            <i class="fas fa-receipt"></i>
+                            <span>Receipts</span>
+                        </a>
+                    </div>
+                    <div class="nav-section">
+                        <span class="nav-section-title">Analytics & ML</span>
+                        <a href="#" class="nav-item" data-page="demand-forecast">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Demand Forecast</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="stock-prediction">
+                            <i class="fas fa-brain"></i>
+                            <span>Stock Prediction</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="sales-trends">
+                            <i class="fas fa-chart-simple"></i>
+                            <span>Sales & Seasonal Trends</span>
+                        </a>
+                    </div>
+                    <div class="nav-section">
+                        <span class="nav-section-title">Reports</span>
+                        <a href="#" class="nav-item" data-page="reports">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Reports</span>
+                        </a>
+                    </div>
+                    <div class="nav-section">
+                        <span class="nav-section-title">System</span>
+                        <a href="#" class="nav-item" data-page="notifications">
+                            <i class="fas fa-bell"></i>
+                            <span>Notifications</span>
+                            <span class="badge">3</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="audit-trail">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Audit Trail</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="backup">
+                            <i class="fas fa-database"></i>
+                            <span>Backup</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </div>
+                </nav>
+                <div class="sidebar-footer">
+                    <a href="#" class="nav-item" onclick="handleLogout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main id="main-content">
+                <!-- Top Bar -->
+                <header id="topbar">
+                    <div class="topbar-left">
+                        <button id="mobile-sidebar-toggle" class="mobile-toggle">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <div class="page-title" id="page-title">Dashboard</div>
+                    </div>
+                    <div class="topbar-right">
+                        <div class="global-search">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search products, receipts, suppliers..." id="global-search-input">
+                        </div>
+                        <button class="topbar-btn" onclick="navigateTo('notifications')">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge-dot"></span>
+                        </button>
+                        <button class="topbar-btn">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <div class="topbar-user">
+                            <img src="https://ui-avatars.com/api/?name=Admin+User&background=e0e0e0&color=333&size=32" alt="User">
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Page Content -->
+                <div id="page-content">
+                    <!-- Dashboard -->
+                    <section id="page-dashboard" class="page-section active">
+                        <div class="page-header">
+                            <h2>Dashboard</h2>
+                            <p>Overview of your petshop performance</p>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #e8f5e9;">
+                                    <i class="fas fa-box" style="color: #4caf50;"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Total Products</span>
+                                    <span class="stat-value">1,284</span>
+                                    <span class="stat-change up">+12 this month</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #e3f2fd;">
+                                    <i class="fas fa-dollar-sign" style="color: #2196f3;"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Sales Today</span>
+                                    <span class="stat-value">₱8,520</span>
+                                    <span class="stat-change up">+15% vs yesterday</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #fff3e0;">
+                                    <i class="fas fa-calendar" style="color: #ff9800;"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Monthly Revenue</span>
+                                    <span class="stat-value">₱245,680</span>
+                                    <span class="stat-change up">+8.2% vs last month</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #fce4ec;">
+                                    <i class="fas fa-exclamation-triangle" style="color: #f44336;"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Low Stock Items</span>
+                                    <span class="stat-value">23</span>
+                                    <span class="stat-change down">Need restocking</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #f3e5f5;">
+                                    <i class="fas fa-star" style="color: #9c27b0;"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Best Seller</span>
+                                    <span class="stat-value">Premium Dog Food</span>
+                                    <span class="stat-change up">2,450 units sold</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #e8f5e9;">
+                                    <i class="fas fa-robot" style="color: #4caf50;"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Predicted Sales</span>
+                                    <span class="stat-value">₱285,000</span>
+                                    <span class="stat-change up">Next month forecast</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="charts-grid">
+                            <div class="card chart-card">
+                                <div class="card-header">
+                                    <h3>Revenue Trend</h3>
+                                    <select class="chart-filter">
+                                        <option>Last 7 Days</option>
+                                        <option>Last 30 Days</option>
+                                        <option selected>Last 90 Days</option>
+                                    </select>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-placeholder">
+                                        <div class="bar-chart">
+                                            <div class="bar" style="height: 60%;"></div>
+                                            <div class="bar" style="height: 45%;"></div>
+                                            <div class="bar" style="height: 75%;"></div>
+                                            <div class="bar" style="height: 55%;"></div>
+                                            <div class="bar" style="height: 85%;"></div>
+                                            <div class="bar" style="height: 65%;"></div>
+                                            <div class="bar" style="height: 90%;"></div>
+                                            <div class="bar" style="height: 70%;"></div>
+                                            <div class="bar" style="height: 80%;"></div>
+                                            <div class="bar" style="height: 50%;"></div>
+                                            <div class="bar" style="height: 95%;"></div>
+                                            <div class="bar" style="height: 72%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card chart-card">
+                                <div class="card-header">
+                                    <h3>Sales Trend</h3>
+                                    <select class="chart-filter">
+                                        <option>Weekly</option>
+                                        <option selected>Monthly</option>
+                                        <option>Yearly</option>
+                                    </select>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-placeholder">
+                                        <div class="line-chart">
+                                            <svg viewBox="0 0 300 100" class="line-svg">
+                                                <polyline points="0,80 25,60 50,70 75,40 100,50 125,30 150,45 175,25 200,35 225,15 250,20 275,10 300,5"
+                                                    fill="none" stroke="#4caf50" stroke-width="2"/>
+                                                <circle cx="0" cy="80" r="3" fill="#4caf50"/>
+                                                <circle cx="75" cy="40" r="3" fill="#4caf50"/>
+                                                <circle cx="150" cy="45" r="3" fill="#4caf50"/>
+                                                <circle cx="225" cy="15" r="3" fill="#4caf50"/>
+                                                <circle cx="300" cy="5" r="3" fill="#4caf50"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dashboard-grid">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>Stock Alerts</h3>
+                                    <a href="#" class="card-link">View All</a>
+                                </div>
+                                <div class="card-body">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Product</th>
+                                                <th>Current Stock</th>
+                                                <th>Min Stock</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Pedigree Adult Dog Food</td>
+                                                <td>5</td>
+                                                <td>20</td>
+                                                <td><span class="status-badge danger">Low Stock</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Whiskas Cat Food</td>
+                                                <td>2</td>
+                                                <td>15</td>
+                                                <td><span class="status-badge danger">Critical</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Bird Seed Mix</td>
+                                                <td>0</td>
+                                                <td>10</td>
+                                                <td><span class="status-badge danger">Out of Stock</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Fish Flakes</td>
+                                                <td>8</td>
+                                                <td>25</td>
+                                                <td><span class="status-badge warning">Low Stock</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>Fast Moving Products</h3>
+                                    <a href="#" class="card-link">View All</a>
+                                </div>
+                                <div class="card-body">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Product</th>
+                                                <th>Sold (30 days)</th>
+                                                <th>Velocity</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Premium Dog Food 5kg</td>
+                                                <td>450</td>
+                                                <td><span class="trend up">15/day</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Cat Litter 10L</td>
+                                                <td>320</td>
+                                                <td><span class="trend up">11/day</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Dog Chew Toy</td>
+                                                <td>280</td>
+                                                <td><span class="trend up">9/day</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Products -->
+                    <section id="page-products" class="page-section">
+                        <div class="page-header">
+                            <h2>Product Management</h2>
+                            <div class="page-actions">
+                                <button class="btn btn-outline" onclick="openModal('import-modal')">
+                                    <i class="fas fa-upload"></i> Import
+                                </button>
+                                <button class="btn btn-primary" onclick="openModal('product-modal')">
+                                    <i class="fas fa-plus"></i> Add Product
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="search-filters">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" placeholder="Search by name, brand, category or barcode...">
+                                    </div>
+                                    <select class="filter-select">
+                                        <option>All Categories</option>
+                                        <option>Dog Food</option>
+                                        <option>Cat Food</option>
+                                        <option>Fish Food</option>
+                                        <option>Bird Food</option>
+                                        <option>Pet Vitamins</option>
+                                        <option>Accessories</option>
+                                        <option>Shampoo</option>
+                                        <option>Cage</option>
+                                        <option>Toys</option>
+                                    </select>
+                                    <select class="filter-select">
+                                        <option>All Status</option>
+                                        <option>Available</option>
+                                        <option>Low Stock</option>
+                                        <option>Out of Stock</option>
+                                    </select>
+                                    <select class="filter-select">
+                                        <option>All Movement</option>
+                                        <option>Fast Moving</option>
+                                        <option>Slow Moving</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>SKU</th>
+                                            <th>Category</th>
+                                            <th>Selling Price</th>
+                                            <th>Stock</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="product-cell">
+                                                    <img src="https://ui-avatars.com/api/?name=Premium+Dog+Food&background=e0e0e0&color=333&size=40" alt="Product">
+                                                    <div>
+                                                        <span class="product-name">Premium Dog Food 5kg</span>
+                                                        <span class="product-brand">Pedigree</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>SKU-001</td>
+                                            <td>Dog Food</td>
+                                            <td>₱850.00</td>
+                                            <td>45</td>
+                                            <td><span class="status-badge success">Available</span></td>
+                                            <td>
+                                                <div class="action-btns">
+                                                    <button class="btn-icon" title="Edit" onclick="openModal('product-modal')"><i class="fas fa-edit"></i></button>
+                                                    <button class="btn-icon" title="Delete"><i class="fas fa-trash"></i></button>
+                                                    <button class="btn-icon" title="View History"><i class="fas fa-history"></i></button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="product-cell">
+                                                    <img src="https://ui-avatars.com/api/?name=Whiskas+Cat+Food&background=e0e0e0&color=333&size=40" alt="Product">
+                                                    <div>
+                                                        <span class="product-name">Whiskas Cat Food 1kg</span>
+                                                        <span class="product-brand">Whiskas</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>SKU-002</td>
+                                            <td>Cat Food</td>
+                                            <td>₱320.00</td>
+                                            <td>2</td>
+                                            <td><span class="status-badge danger">Critical</span></td>
+                                            <td>
+                                                <div class="action-btns">
+                                                    <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                                    <button class="btn-icon" title="Delete"><i class="fas fa-trash"></i></button>
+                                                    <button class="btn-icon" title="View History"><i class="fas fa-history"></i></button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="product-cell">
+                                                    <img src="https://ui-avatars.com/api/?name=Bird+Seed+Mix&background=e0e0e0&color=333&size=40" alt="Product">
+                                                    <div>
+                                                        <span class="product-name">Bird Seed Mix 500g</span>
+                                                        <span class="product-brand">Versele-Laga</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>SKU-003</td>
+                                            <td>Bird Food</td>
+                                            <td>₱180.00</td>
+                                            <td>0</td>
+                                            <td><span class="status-badge danger">Out of Stock</span></td>
+                                            <td>
+                                                <div class="action-btns">
+                                                    <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                                    <button class="btn-icon" title="Delete"><i class="fas fa-trash"></i></button>
+                                                    <button class="btn-icon" title="View History"><i class="fas fa-history"></i></button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="product-cell">
+                                                    <img src="https://ui-avatars.com/api/?name=Fish+Flakes&background=e0e0e0&color=333&size=40" alt="Product">
+                                                    <div>
+                                                        <span class="product-name">Tetra Fish Flakes</span>
+                                                        <span class="product-brand">Tetra</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>SKU-004</td>
+                                            <td>Fish Food</td>
+                                            <td>₱95.00</td>
+                                            <td>8</td>
+                                            <td><span class="status-badge warning">Low Stock</span></td>
+                                            <td>
+                                                <div class="action-btns">
+                                                    <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                                    <button class="btn-icon" title="Delete"><i class="fas fa-trash"></i></button>
+                                                    <button class="btn-icon" title="View History"><i class="fas fa-history"></i></button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="product-cell">
+                                                    <img src="https://ui-avatars.com/api/?name=Pet+Vitamins&background=e0e0e0&color=333&size=40" alt="Product">
+                                                    <div>
+                                                        <span class="product-name">Multivitamin for Dogs</span>
+                                                        <span class="product-brand">Nutri-Vet</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>SKU-005</td>
+                                            <td>Pet Vitamins</td>
+                                            <td>₱450.00</td>
+                                            <td>25</td>
+                                            <td><span class="status-badge success">Available</span></td>
+                                            <td>
+                                                <div class="action-btns">
+                                                    <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                                    <button class="btn-icon" title="Delete"><i class="fas fa-trash"></i></button>
+                                                    <button class="btn-icon" title="View History"><i class="fas fa-history"></i></button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="card-footer">
+                                <span>Showing 1-5 of 1,284 products</span>
+                                <div class="pagination">
+                                    <button class="btn-icon"><i class="fas fa-chevron-left"></i></button>
+                                    <button class="btn-icon active">1</button>
+                                    <button class="btn-icon">2</button>
+                                    <button class="btn-icon">3</button>
+                                    <span>...</span>
+                                    <button class="btn-icon">10</button>
+                                    <button class="btn-icon"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Categories -->
+                    <section id="page-categories" class="page-section">
+                        <div class="page-header">
+                            <h2>Category Management</h2>
+                            <button class="btn btn-primary" onclick="openModal('category-modal')">
+                                <i class="fas fa-plus"></i> Add Category
+                            </button>
+                        </div>
+                        <div class="categories-grid">
+                            <div class="category-card">
+                                <div class="category-icon" style="background:#e8f5e9;">
+                                    <i class="fas fa-dog" style="color:#4caf50;"></i>
+                                </div>
+                                <h3>Dog Food</h3>
+                                <span class="category-count">156 Products</span>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-icon" style="background:#e3f2fd;">
+                                    <i class="fas fa-cat" style="color:#2196f3;"></i>
+                                </div>
+                                <h3>Cat Food</h3>
+                                <span class="category-count">98 Products</span>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-icon" style="background:#fff3e0;">
+                                    <i class="fas fa-fish" style="color:#ff9800;"></i>
+                                </div>
+                                <h3>Fish Food</h3>
+                                <span class="category-count">45 Products</span>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-icon" style="background:#fce4ec;">
+                                    <i class="fas fa-dove" style="color:#f44336;"></i>
+                                </div>
+                                <h3>Bird Food</h3>
+                                <span class="category-count">34 Products</span>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-icon" style="background:#f3e5f5;">
+                                    <i class="fas fa-tablets" style="color:#9c27b0;"></i>
+                                </div>
+                                <h3>Pet Vitamins</h3>
+                                <span class="category-count">67 Products</span>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-icon" style="background:#e0f7fa;">
+                                    <i class="fas fa-tshirt" style="color:#00bcd4;"></i>
+                                </div>
+                                <h3>Accessories</h3>
+                                <span class="category-count">89 Products</span>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-icon" style="background:#fff8e1;">
+                                    <i class="fas fa-soap" style="color:#ffc107;"></i>
+                                </div>
+                                <h3>Shampoo</h3>
+                                <span class="category-count">52 Products</span>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-icon" style="background:#efebe9;">
+                                    <i class="fas fa-home" style="color:#795548;"></i>
+                                </div>
+                                <h3>Cage</h3>
+                                <span class="category-count">41 Products</span>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-icon" style="background:#fbe9e7;">
+                                    <i class="fas fa-baseball-ball" style="color:#e64a19;"></i>
+                                </div>
+                                <h3>Toys</h3>
+                                <span class="category-count">78 Products</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Inventory -->
+                    <section id="page-inventory" class="page-section">
+                        <div class="page-header">
+                            <h2>Inventory Management</h2>
+                            <div class="page-actions">
+                                <button class="btn btn-outline" onclick="openModal('stock-in-modal')">
+                                    <i class="fas fa-arrow-down"></i> Stock In
+                                </button>
+                                <button class="btn btn-outline" onclick="openModal('stock-out-modal')">
+                                    <i class="fas fa-arrow-up"></i> Stock Out
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Inventory History</h3>
+                                <div class="search-box">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" placeholder="Search by product...">
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Product</th>
+                                            <th>Previous Stock</th>
+                                            <th>Added</th>
+                                            <th>Deducted</th>
+                                            <th>Remaining</th>
+                                            <th>Type</th>
+                                            <th>User</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>2024-01-15</td>
+                                            <td>Premium Dog Food 5kg</td>
+                                            <td>30</td>
+                                            <td>20</td>
+                                            <td>-</td>
+                                            <td>50</td>
+                                            <td><span class="status-badge success">Stock In</span></td>
+                                            <td>Admin</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2024-01-14</td>
+                                            <td>Whiskas Cat Food</td>
+                                            <td>15</td>
+                                            <td>-</td>
+                                            <td>5</td>
+                                            <td>10</td>
+                                            <td><span class="status-badge warning">Sales</span></td>
+                                            <td>Cashier</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2024-01-13</td>
+                                            <td>Bird Seed Mix</td>
+                                            <td>20</td>
+                                            <td>-</td>
+                                            <td>3</td>
+                                            <td>17</td>
+                                            <td><span class="status-badge danger">Damaged</span></td>
+                                            <td>Inventory Staff</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Suppliers -->
+                    <section id="page-suppliers" class="page-section">
+                        <div class="page-header">
+                            <h2>Supplier Management</h2>
+                            <button class="btn btn-primary" onclick="openModal('supplier-modal')">
+                                <i class="fas fa-plus"></i> Add Supplier
+                            </button>
+                        </div>
+                        <div class="card">
+                            <div class="card-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Supplier</th>
+                                            <th>Contact</th>
+                                            <th>Email</th>
+                                            <th>Address</th>
+                                            <th>Products Supplied</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="supplier-cell">
+                                                    <div class="supplier-avatar">P</div>
+                                                    <span>Pedigree Philippines</span>
+                                                </div>
+                                            </td>
+                                            <td>+63 912 345 6789</td>
+                                            <td>pedigree@email.com</td>
+                                            <td>Makati City</td>
+                                            <td>12</td>
+                                            <td><button class="btn-icon"><i class="fas fa-edit"></i></button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="supplier-cell">
+                                                    <div class="supplier-avatar">W</div>
+                                                    <span>Whiskas Corp</span>
+                                                </div>
+                                            </td>
+                                            <td>+63 923 456 7890</td>
+                                            <td>whiskas@email.com</td>
+                                            <td>Quezon City</td>
+                                            <td>8</td>
+                                            <td><button class="btn-icon"><i class="fas fa-edit"></i></button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="supplier-cell">
+                                                    <div class="supplier-avatar">T</div>
+                                                    <span>Tetra Supplies</span>
+                                                </div>
+                                            </td>
+                                            <td>+63 934 567 8901</td>
+                                            <td>tetra@email.com</td>
+                                            <td>Pasig City</td>
+                                            <td>5</td>
+                                            <td><button class="btn-icon"><i class="fas fa-edit"></i></button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- POS -->
+                    <section id="page-pos" class="page-section">
+                        <div class="page-header">
+                            <h2>Point of Sale</h2>
+                        </div>
+                        <div class="pos-layout">
+                            <div class="pos-products">
+                                <div class="pos-toolbar">
+                                    <div class="pos-search">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="posSearch" placeholder="Search products...">
+                                    </div>
+                                </div>
+                                <div class="pos-categories" id="posCategoryFilter">
+                                    <button class="chip active" data-category="">All</button>
+                                    <button class="chip" data-category="dog food">Dog Food</button>
+                                    <button class="chip" data-category="cat food">Cat Food</button>
+                                    <button class="chip" data-category="fish food">Fish Food</button>
+                                    <button class="chip" data-category="bird food">Bird Food</button>
+                                    <button class="chip" data-category="pet vitamins">Vitamins</button>
+                                    <button class="chip" data-category="accessories">Accessories</button>
+                                    <button class="chip" data-category="shampoo">Shampoo</button>
+                                    <button class="chip" data-category="toys">Toys</button>
+                                </div>
+                                <div class="pos-products-grid" id="posProductsGrid">
+                                    <!-- Products rendered by JS -->
+                                </div>
+                            </div>
+                            <div class="pos-cart">
+                                <div class="pos-cart-header">
+                                    <h3>Shopping Cart</h3>
+                                    <span class="cart-count" id="cartCount">0 items</span>
+                                </div>
+                                <div class="pos-cart-items" id="posCartItems">
+                                    <div class="cart-empty">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        <p>Cart is empty</p>
+                                    </div>
+                                </div>
+                                <div class="pos-cart-footer">
+                                    <div class="pos-cart-summary">
+                                        <div class="cart-total-row">
+                                            <span>Subtotal</span>
+                                            <span id="posSubtotal">₱0.00</span>
+                                        </div>
+                                        <div class="cart-total-row total">
+                                            <span>Total</span>
+                                            <span id="posTotal">₱0.00</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary btn-full" id="posCheckoutBtn" onclick="openPosCheckout()" disabled>
+                                        <i class="fas fa-arrow-right"></i> Proceed to Checkout
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Sales History -->
+                    <section id="page-sales-history" class="page-section">
+                        <div class="page-header">
+                            <h2>Sales History</h2>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="search-filters">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" placeholder="Search by receipt no., cashier...">
+                                    </div>
+                                    <input type="date" class="filter-select">
+                                    <input type="date" class="filter-select">
+                                    <select class="filter-select">
+                                        <option>All Cashiers</option>
+                                        <option>Admin</option>
+                                        <option>Cashier 1</option>
+                                        <option>Cashier 2</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Receipt No.</th>
+                                            <th>Date</th>
+                                            <th>Cashier</th>
+                                            <th>Items</th>
+                                            <th>Total</th>
+                                            <th>Payment</th>
+                                            <th>Change</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>#REC-2024-0001</td>
+                                            <td>2024-01-15 10:30 AM</td>
+                                            <td>Cashier 1</td>
+                                            <td>3</td>
+                                            <td>₱1,420.00</td>
+                                            <td>₱1,500.00</td>
+                                            <td>₱80.00</td>
+                                            <td>
+                                                <button class="btn-icon" title="View Receipt"><i class="fas fa-eye"></i></button>
+                                                <button class="btn-icon" title="Print"><i class="fas fa-print"></i></button>
+                                                <button class="btn-icon" title="Download PDF"><i class="fas fa-file-pdf"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>#REC-2024-0002</td>
+                                            <td>2024-01-15 11:15 AM</td>
+                                            <td>Admin</td>
+                                            <td>2</td>
+                                            <td>₱680.00</td>
+                                            <td>₱700.00</td>
+                                            <td>₱20.00</td>
+                                            <td>
+                                                <button class="btn-icon" title="View Receipt"><i class="fas fa-eye"></i></button>
+                                                <button class="btn-icon" title="Print"><i class="fas fa-print"></i></button>
+                                                <button class="btn-icon" title="Download PDF"><i class="fas fa-file-pdf"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Receipts -->
+                    <section id="page-receipts" class="page-section">
+                        <div class="page-header">
+                            <h2>Receipts</h2>
+                        </div>
+                        <div class="receipt-layout">
+                            <div class="card receipt-preview">
+                                <div class="receipt-header">
+                                    <h3>DJ's Petshop</h3>
+                                    <p>123 Pet Street, Manila</p>
+                                    <p>Tel: (02) 1234-5678</p>
+                                </div>
+                                <div class="receipt-divider"></div>
+                                <div class="receipt-body">
+                                    <div class="receipt-info">
+                                        <span>Receipt #: REC-2024-0001</span>
+                                        <span>Date: 2024-01-15 10:30 AM</span>
+                                        <span>Cashier: Cashier 1</span>
+                                    </div>
+                                    <div class="receipt-divider"></div>
+                                    <table class="receipt-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Item</th>
+                                                <th>Qty</th>
+                                                <th>Price</th>
+                                                <th>Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Premium Dog Food 5kg</td>
+                                                <td>1</td>
+                                                <td>₱850</td>
+                                                <td>₱850</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Dog Chew Toy</td>
+                                                <td>2</td>
+                                                <td>₱250</td>
+                                                <td>₱500</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Pet Shampoo 250ml</td>
+                                                <td>1</td>
+                                                <td>₱180</td>
+                                                <td>₱180</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="receipt-divider"></div>
+                                    <div class="receipt-totals">
+                                        <div class="receipt-row"><span>Subtotal:</span><span>₱1,530.00</span></div>
+                                        <div class="receipt-row"><span>Discount:</span><span>₱76.50</span></div>
+                                        <div class="receipt-row"><span>VAT (12%):</span><span>₱183.60</span></div>
+                                        <div class="receipt-row total"><span>Total:</span><span>₱1,637.10</span></div>
+                                        <div class="receipt-row"><span>Payment:</span><span>₱1,650.00</span></div>
+                                        <div class="receipt-row"><span>Change:</span><span>₱12.90</span></div>
+                                    </div>
+                                </div>
+                                <div class="receipt-footer">
+                                    <p>Thank you for your purchase!</p>
+                                    <div class="receipt-actions">
+                                        <button class="btn btn-outline"><i class="fas fa-print"></i> Print</button>
+                                        <button class="btn btn-outline"><i class="fas fa-file-pdf"></i> PDF</button>
+                                        <button class="btn btn-outline"><i class="fas fa-envelope"></i> Email</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Demand Forecast -->
+                    <section id="page-demand-forecast" class="page-section">
+                        <div class="page-header">
+                            <h2>Demand Forecasting</h2>
+                            <p class="text-muted">ML-powered demand prediction for optimal inventory planning</p>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background:#e8f5e9;">
+                                    <i class="fas fa-robot" style="color:#4caf50;"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Next Month Forecast</span>
+                                    <span class="stat-value">₱285,000</span>
+                                    <span class="stat-change up">Confidence: 92%</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background:#e3f2fd;">
+                                    <i class="fas fa-cubes" style="color:#2196f3;"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Recommended Stock</span>
+                                    <span class="stat-value">2,450 units</span>
+                                    <span class="stat-change up">For next 30 days</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Predicted Demand by Product</h3>
+                                <select class="filter-select">
+                                    <option>Next 7 Days</option>
+                                    <option selected>Next 30 Days</option>
+                                    <option>Next 90 Days</option>
+                                </select>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Current Stock</th>
+                                            <th>Predicted Demand</th>
+                                            <th>Recommended Order</th>
+                                            <th>Confidence</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Premium Dog Food 5kg</td>
+                                            <td>45</td>
+                                            <td>120</td>
+                                            <td>75</td>
+                                            <td><div class="confidence-bar"><div class="confidence-fill" style="width:95%"></div></div> 95%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Whiskas Cat Food 1kg</td>
+                                            <td>2</td>
+                                            <td>85</td>
+                                            <td>83</td>
+                                            <td><div class="confidence-bar"><div class="confidence-fill" style="width:88%"></div></div> 88%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Cat Litter 10L</td>
+                                            <td>22</td>
+                                            <td>65</td>
+                                            <td>43</td>
+                                            <td><div class="confidence-bar"><div class="confidence-fill" style="width:91%"></div></div> 91%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Stock Prediction -->
+                    <section id="page-stock-prediction" class="page-section">
+                        <div class="page-header">
+                            <h2>Intelligent Stock Prediction</h2>
+                            <p class="text-muted">AI-driven stock depletion predictions and reorder recommendations</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Stock Depletion Forecast</h3>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Current Stock</th>
+                                            <th>Daily Sales (Avg)</th>
+                                            <th>Est. Days Left</th>
+                                            <th>Stock-Out Date</th>
+                                            <th>Reorder Qty</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Whiskas Cat Food 1kg</td>
+                                            <td>2</td>
+                                            <td>3</td>
+                                            <td><span class="status-badge danger">1 day</span></td>
+                                            <td>2024-01-16</td>
+                                            <td>85</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Bird Seed Mix 500g</td>
+                                            <td>0</td>
+                                            <td>2</td>
+                                            <td><span class="status-badge danger">Out of Stock</span></td>
+                                            <td>Now</td>
+                                            <td>30</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Tetra Fish Flakes</td>
+                                            <td>8</td>
+                                            <td>4</td>
+                                            <td><span class="status-badge warning">2 days</span></td>
+                                            <td>2024-01-17</td>
+                                            <td>50</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Sales & Seasonal Trends -->
+                    <section id="page-sales-trends" class="page-section">
+                        <div class="page-header">
+                            <h2>Sales & Seasonal Trend Analysis</h2>
+                            <p class="text-muted">Analyze sales patterns and seasonal demand to identify growth opportunities</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Trend Overview</h3>
+                                <select class="filter-select">
+                                    <option>Weekly</option>
+                                    <option selected>Monthly</option>
+                                    <option>Yearly</option>
+                                </select>
+                            </div>
+                            <div class="card-body">
+                                <div class="trends-grid">
+                                    <div class="trend-card">
+                                        <div class="trend-indicator up">
+                                            <i class="fas fa-arrow-trend-up"></i>
+                                        </div>
+                                        <div class="trend-info">
+                                            <h4>Increasing</h4>
+                                            <span class="trend-count">12 Products</span>
+                                            <p>Premium Dog Food, Cat Litter, Pet Shampoo</p>
+                                        </div>
+                                    </div>
+                                    <div class="trend-card">
+                                        <div class="trend-indicator stable">
+                                            <i class="fas fa-minus"></i>
+                                        </div>
+                                        <div class="trend-info">
+                                            <h4>Stable</h4>
+                                            <span class="trend-count">8 Products</span>
+                                            <p>Fish Food, Bird Food, Dog Toys</p>
+                                        </div>
+                                    </div>
+                                    <div class="trend-card">
+                                        <div class="trend-indicator down">
+                                            <i class="fas fa-arrow-trend-down"></i>
+                                        </div>
+                                        <div class="trend-info">
+                                            <h4>Declining</h4>
+                                            <span class="trend-count">5 Products</span>
+                                            <p>Cat Treats, Small Cages</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Seasonal Trend Patterns</h3>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Season</th>
+                                            <th>Demand Change</th>
+                                            <th>Recommendation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Pet Shampoo</td>
+                                            <td>Summer</td>
+                                            <td><span class="trend up">+45%</span></td>
+                                            <td>Increase stock by 50%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Dog Coats</td>
+                                            <td>Winter</td>
+                                            <td><span class="trend up">+60%</span></td>
+                                            <td>Increase stock by 75%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Bird Food</td>
+                                            <td>Spring</td>
+                                            <td><span class="trend up">+25%</span></td>
+                                            <td>Increase stock by 30%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Reports -->
+                    <section id="page-reports" class="page-section">
+                        <div class="page-header">
+                            <h2>Reports</h2>
+                            <div class="page-actions">
+                                <button class="btn btn-outline"><i class="fas fa-file-excel"></i> Export Excel</button>
+                                <button class="btn btn-outline"><i class="fas fa-file-csv"></i> Export CSV</button>
+                                <button class="btn btn-primary"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="search-filters">
+                                    <select class="filter-select">
+                                        <option>Daily</option>
+                                        <option>Weekly</option>
+                                        <option selected>Monthly</option>
+                                        <option>Yearly</option>
+                                    </select>
+                                    <select class="filter-select">
+                                        <option>Sales Report</option>
+                                        <option>Inventory Report</option>
+                                        <option>Low Stock Report</option>
+                                        <option>Expired Products</option>
+                                        <option>Fast Moving</option>
+                                        <option>Slow Moving</option>
+                                        <option>Profit Report</option>
+                                        <option>Inventory Valuation</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Report Name</th>
+                                            <th>Period</th>
+                                            <th>Generated</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Monthly Sales Report</td>
+                                            <td>Jan 2024</td>
+                                            <td>2024-01-15</td>
+                                            <td>
+                                                <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                                <button class="btn-icon"><i class="fas fa-file-pdf"></i></button>
+                                                <button class="btn-icon"><i class="fas fa-file-excel"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Inventory Valuation</td>
+                                            <td>Q4 2023</td>
+                                            <td>2024-01-01</td>
+                                            <td>
+                                                <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                                <button class="btn-icon"><i class="fas fa-file-pdf"></i></button>
+                                                <button class="btn-icon"><i class="fas fa-file-excel"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Notifications -->
+                    <section id="page-notifications" class="page-section">
+                        <div class="page-header">
+                            <h2>Notifications</h2>
+                            <button class="btn btn-outline">Mark All Read</button>
+                        </div>
+                        <div class="notifications-list">
+                            <div class="notification-item unread">
+                                <div class="notification-icon" style="background:#fce4ec;">
+                                    <i class="fas fa-exclamation-triangle" style="color:#f44336;"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p><strong>Low Stock Alert</strong> - Whiskas Cat Food 1kg is critically low (2 remaining)</p>
+                                    <span class="notification-time">5 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-icon" style="background:#fff3e0;">
+                                    <i class="fas fa-robot" style="color:#ff9800;"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p><strong>Prediction Alert</strong> - Bird Seed Mix is predicted to be out of stock</p>
+                                    <span class="notification-time">1 hour ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-icon" style="background:#e8f5e9;">
+                                    <i class="fas fa-check-circle" style="color:#4caf50;"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p><strong>Sale Completed</strong> - Sale of ₱1,420.00 completed by Cashier 1</p>
+                                    <span class="notification-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon" style="background:#e3f2fd;">
+                                    <i class="fas fa-database" style="color:#2196f3;"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p><strong>Backup Completed</strong> - Database backup was successful</p>
+                                    <span class="notification-time">Yesterday at 11:00 PM</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon" style="background:#f3e5f5;">
+                                    <i class="fas fa-clock" style="color:#9c27b0;"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p><strong>Restock Reminder</strong> - Time to restock Premium Dog Food</p>
+                                    <span class="notification-time">Yesterday at 9:00 AM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Audit Trail -->
+                    <section id="page-audit-trail" class="page-section">
+                        <div class="page-header">
+                            <h2>Audit Trail</h2>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="search-filters">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" placeholder="Search by user or action...">
+                                    </div>
+                                    <input type="date" class="filter-select">
+                                    <input type="date" class="filter-select">
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>User</th>
+                                            <th>Action</th>
+                                            <th>Date</th>
+                                            <th>Time</th>
+                                            <th>Device</th>
+                                            <th>IP Address</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Admin</td>
+                                            <td>Updated product price</td>
+                                            <td>2024-01-15</td>
+                                            <td>10:30:25</td>
+                                            <td>Chrome on Windows</td>
+                                            <td>192.168.1.100</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Cashier 1</td>
+                                            <td>Completed sale #REC-2024-0001</td>
+                                            <td>2024-01-15</td>
+                                            <td>10:30:00</td>
+                                            <td>Chrome on Windows</td>
+                                            <td>192.168.1.101</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Inventory Staff</td>
+                                            <td>Stock in adjustment</td>
+                                            <td>2024-01-14</td>
+                                            <td>14:15:30</td>
+                                            <td>Firefox on Windows</td>
+                                            <td>192.168.1.102</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Backup -->
+                    <section id="page-backup" class="page-section">
+                        <div class="page-header">
+                            <h2>Database Backup</h2>
+                        </div>
+                        <div class="backup-grid">
+                            <div class="card backup-card">
+                                <div class="backup-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <h3>Manual Backup</h3>
+                                <p>Create a backup of the database</p>
+                                <button class="btn btn-primary"><i class="fas fa-download"></i> Backup Now</button>
+                            </div>
+                            <div class="card backup-card">
+                                <div class="backup-icon" style="background:#e3f2fd;">
+                                    <i class="fas fa-clock" style="color:#2196f3;"></i>
+                                </div>
+                                <h3>Auto Backup Settings</h3>
+                                <p>Configure automatic backup schedule</p>
+                                <div class="backup-schedule">
+                                    <select class="filter-select">
+                                        <option>Daily</option>
+                                        <option selected>Weekly</option>
+                                        <option>Monthly</option>
+                                    </select>
+                                    <span>at 11:00 PM</span>
+                                </div>
+                            </div>
+                            <div class="card backup-card">
+                                <div class="backup-icon" style="background:#fff3e0;">
+                                    <i class="fas fa-undo" style="color:#ff9800;"></i>
+                                </div>
+                                <h3>Restore Database</h3>
+                                <p>Restore from a previous backup</p>
+                                <button class="btn btn-outline"><i class="fas fa-upload"></i> Restore</button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Backup History</h3>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Type</th>
+                                            <th>Size</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>2024-01-15 11:00 PM</td>
+                                            <td>Automated</td>
+                                            <td>256 MB</td>
+                                            <td><span class="status-badge success">Success</span></td>
+                                            <td><button class="btn-icon"><i class="fas fa-download"></i></button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>2024-01-14 11:00 PM</td>
+                                            <td>Automated</td>
+                                            <td>252 MB</td>
+                                            <td><span class="status-badge success">Success</span></td>
+                                            <td><button class="btn-icon"><i class="fas fa-download"></i></button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>2024-01-13 03:00 PM</td>
+                                            <td>Manual</td>
+                                            <td>250 MB</td>
+                                            <td><span class="status-badge success">Success</span></td>
+                                            <td><button class="btn-icon"><i class="fas fa-download"></i></button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Settings -->
+                    <section id="page-settings" class="page-section">
+                        <div class="page-header">
+                            <h2>Settings</h2>
+                        </div>
+                        <div class="settings-layout">
+                            <div class="settings-nav">
+                                <a href="#" class="settings-nav-item active" data-settings="business">Business Information</a>
+                                <a href="#" class="settings-nav-item" data-settings="tax">Tax Settings</a>
+                                <a href="#" class="settings-nav-item" data-settings="receipt">Receipt Layout</a>
+                                <a href="#" class="settings-nav-item" data-settings="currency">Currency & Logo</a>
+                                <a href="#" class="settings-nav-item" data-settings="backup-schedule">Backup Schedule</a>
+                                <a href="#" class="settings-nav-item" data-settings="users">User Management</a>
+                                <a href="#" class="settings-nav-item" data-settings="ml">ML Settings</a>
+                            </div>
+                            <div class="settings-content">
+                                <div class="settings-panel active" id="settings-business">
+                                    <h3>Business Information</h3>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label>Business Name</label>
+                                            <input type="text" value="DJ's Petshop">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Address</label>
+                                            <input type="text" value="123 Pet Street, Manila">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Contact Number</label>
+                                            <input type="text" value="(02) 1234-5678">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Email</label>
+                                            <input type="email" value="info@djpetshop.com">
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary">Save Changes</button>
+                                </div>
+                                <div class="settings-panel" id="settings-tax">
+                                    <h3>Tax Settings</h3>
+                                    <div class="form-group">
+                                        <label>Enable VAT</label>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>VAT Rate (%)</label>
+                                        <input type="number" value="12">
+                                    </div>
+                                </div>
+                                <div class="settings-panel" id="settings-users">
+                                    <h3>User Management</h3>
+                                    <button class="btn btn-primary mb-2" onclick="openModal('user-modal')">
+                                        <i class="fas fa-plus"></i> Add User
+                                    </button>
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Email</th>
+                                                <th>Role</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Admin User</td>
+                                                <td>admin@djpetshop.com</td>
+                                                <td><span class="role-badge admin">Administrator</span></td>
+                                                <td><span class="status-badge success">Active</span></td>
+                                                <td><button class="btn-icon"><i class="fas fa-edit"></i></button></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Cashier 1</td>
+                                                <td>cashier1@djpetshop.com</td>
+                                                <td><span class="role-badge cashier">Cashier</span></td>
+                                                <td><span class="status-badge success">Active</span></td>
+                                                <td><button class="btn-icon"><i class="fas fa-edit"></i></button></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Inventory Staff</td>
+                                                <td>inventory@djpetshop.com</td>
+                                                <td><span class="role-badge staff">Inventory Staff</span></td>
+                                                <td><span class="status-badge warning">Inactive</span></td>
+                                                <td><button class="btn-icon"><i class="fas fa-edit"></i></button></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="settings-panel" id="settings-ml">
+                                    <h3>Machine Learning Settings</h3>
+                                    <div class="form-group">
+                                        <label>Enable ML Predictions</label>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Prediction Confidence Threshold (%)</label>
+                                        <input type="number" value="70" min="0" max="100">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Forecast Period (Days)</label>
+                                        <select class="filter-select">
+                                            <option>7</option>
+                                            <option selected>30</option>
+                                            <option>90</option>
+                                        </select>
+                                    </div>
+                                    <button class="btn btn-primary">Save ML Settings</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="product-modal" class="modal">
+        <div class="modal-backdrop" onclick="closeModal('product-modal')"></div>
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>Add Product</h3>
+                <button class="modal-close" onclick="closeModal('product-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid cols-2">
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" placeholder="Enter product name">
+                    </div>
+                    <div class="form-group">
+                        <label>SKU</label>
+                        <input type="text" placeholder="Auto-generated or manual">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select>
+                            <option>Select category</option>
+                            <option>Dog Food</option>
+                            <option>Cat Food</option>
+                            <option>Fish Food</option>
+                            <option>Bird Food</option>
+                            <option>Pet Vitamins</option>
+                            <option>Accessories</option>
+                            <option>Shampoo</option>
+                            <option>Cage</option>
+                            <option>Toys</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Brand</label>
+                        <input type="text" placeholder="Enter brand name">
+                    </div>
+                    <div class="form-group">
+                        <label>Unit Type</label>
+                        <select>
+                            <option>Piece</option>
+                            <option>Kg</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Barcode (Optional)</label>
+                        <input type="text" placeholder="Scan or enter barcode">
+                    </div>
+                    <div class="form-group">
+                        <label>Cost Price</label>
+                        <input type="number" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>Selling Price</label>
+                        <input type="number" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>Current Stock</label>
+                        <input type="number" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Minimum Stock</label>
+                        <input type="number" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Supplier</label>
+                        <select>
+                            <option>Select supplier</option>
+                            <option>Pedigree Philippines</option>
+                            <option>Whiskas Corp</option>
+                            <option>Tetra Supplies</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Product Image</label>
+                        <input type="file" accept="image/*">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea rows="3" placeholder="Enter product description"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('product-modal')">Cancel</button>
+                <button class="btn btn-primary">Save Product</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="category-modal" class="modal">
+        <div class="modal-backdrop" onclick="closeModal('category-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Category</h3>
+                <button class="modal-close" onclick="closeModal('category-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Category Name</label>
+                    <input type="text" placeholder="Enter category name">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea rows="3" placeholder="Enter category description"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('category-modal')">Cancel</button>
+                <button class="btn btn-primary">Save Category</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="stock-in-modal" class="modal">
+        <div class="modal-backdrop" onclick="closeModal('stock-in-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Stock In</h3>
+                <button class="modal-close" onclick="closeModal('stock-in-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Product</label>
+                    <select>
+                        <option>Select product</option>
+                        <option>Premium Dog Food 5kg</option>
+                        <option>Whiskas Cat Food 1kg</option>
+                        <option>Bird Seed Mix 500g</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" placeholder="Enter quantity">
+                </div>
+                <div class="form-group">
+                    <label>Supplier</label>
+                    <select>
+                        <option>Select supplier</option>
+                        <option>Pedigree Philippines</option>
+                        <option>Whiskas Corp</option>
+                        <option>Tetra Supplies</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Purchase Date</label>
+                    <input type="date">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('stock-in-modal')">Cancel</button>
+                <button class="btn btn-primary">Process Stock In</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="stock-out-modal" class="modal">
+        <div class="modal-backdrop" onclick="closeModal('stock-out-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Stock Out</h3>
+                <button class="modal-close" onclick="closeModal('stock-out-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Product</label>
+                    <select>
+                        <option>Select product</option>
+                        <option>Premium Dog Food 5kg</option>
+                        <option>Whiskas Cat Food 1kg</option>
+                        <option>Bird Seed Mix 500g</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" placeholder="Enter quantity">
+                </div>
+                <div class="form-group">
+                    <label>Reason</label>
+                    <select>
+                        <option>Select reason</option>
+                        <option>Sales</option>
+                        <option>Damaged</option>
+                        <option>Expired</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('stock-out-modal')">Cancel</button>
+                <button class="btn btn-primary">Process Stock Out</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="supplier-modal" class="modal">
+        <div class="modal-backdrop" onclick="closeModal('supplier-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Supplier</h3>
+                <button class="modal-close" onclick="closeModal('supplier-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Supplier Name</label>
+                    <input type="text" placeholder="Enter supplier name">
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="text" placeholder="Enter contact number">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter email address">
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea rows="3" placeholder="Enter address"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('supplier-modal')">Cancel</button>
+                <button class="btn btn-primary">Save Supplier</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="user-modal" class="modal">
+        <div class="modal-backdrop" onclick="closeModal('user-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add User</h3>
+                <button class="modal-close" onclick="closeModal('user-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter full name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter email address">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter password">
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select>
+                        <option>Select role</option>
+                        <option>Administrator</option>
+                        <option>Cashier</option>
+                        <option>Inventory Staff</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('user-modal')">Cancel</button>
+                <button class="btn btn-primary">Add User</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="import-modal" class="modal">
+        <div class="modal-backdrop" onclick="closeModal('import-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Import Products</h3>
+                <button class="modal-close" onclick="closeModal('import-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Upload a CSV or Excel file to import products in bulk.</p>
+                <div class="upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag and drop your file here or click to browse</p>
+                    <input type="file" accept=".csv,.xlsx,.xls">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('import-modal')">Cancel</button>
+                <button class="btn btn-primary">Import</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POS Add to Cart Modal -->
+    <div id="add-to-cart-modal" class="modal">
+        <div class="modal-backdrop" onclick="closeModal('add-to-cart-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add to Cart</h3>
+                <button class="modal-close" onclick="closeModal('add-to-cart-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-product-display">
+                    <div class="modal-product-detail-name" id="modalProductName"></div>
+                    <div class="modal-product-detail-prices" id="modalProductPrices"></div>
+                    <div class="modal-product-stock">Available Stock: <span id="modalStockQty">0</span></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="modalUnitType">Unit Type</label>
+                    <select id="modalUnitType" class="filter-select" onchange="updateModalPrice()">
+                        <option value="piece">Per Piece</option>
+                        <option value="kg">Per Kilogram</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="modalQty">Quantity</label>
+                    <input type="number" id="modalQty" class="form-input" step="0.001" min="0.001" value="1" oninput="updateModalAmount()">
+                </div>
+
+                <div class="form-group">
+                    <label for="modalAmount">
+                        Amount (₱)
+                        <small class="form-text">— Enter amount to auto-calculate max quantity</small>
+                    </label>
+                    <input type="number" id="modalAmount" class="form-input" step="0.01" min="0" placeholder="Enter amount to calculate quantity" oninput="updateModalFromAmount()">
+                </div>
+
+                <div id="budgetCalculatorResult" class="budget-result"></div>
+
+                <div class="modal-preview" id="modalPreview">
+                    <strong>Preview:</strong> <span id="modalPreviewText">—</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('add-to-cart-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POS Checkout Modal -->
+    <div id="pos-checkout-modal" class="modal">
+        <div class="modal-backdrop" onclick="closeModal('pos-checkout-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Checkout</h3>
+                <button class="modal-close" onclick="closeModal('pos-checkout-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="checkout-items-summary" id="checkoutSummary"></div>
+                <div class="checkout-total-display">
+                    <span>Total Amount:</span>
+                    <span class="checkout-total-amount">₱<span id="checkoutTotalAmount">0.00</span></span>
+                </div>
+                <div class="form-group">
+                    <label for="checkoutPayment">Payment Amount (₱)</label>
+                    <input type="number" id="checkoutPayment" class="form-input" step="0.01" min="0" placeholder="Enter payment amount" oninput="calcCheckoutChange()">
+                </div>
+                <div class="checkout-change-display">
+                    <span>Change:</span>
+                    <span class="checkout-change-amount" id="checkoutChangeAmount">₱0.00</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('pos-checkout-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="completePosSale()">Complete Sale</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POS Sale Success Modal -->
+    <div id="sale-success-modal" class="modal">
+        <div class="modal-backdrop" onclick="closeModal('sale-success-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Sale Completed!</h3>
+                <button class="modal-close" onclick="closeModal('sale-success-modal')">&times;</button>
+            </div>
+            <div class="modal-body text-center" id="saleSuccessContent">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle" style="font-size: 3rem; color: #4caf50;"></i>
+                </div>
+                <p id="saleSuccessMessage">Sale completed successfully!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal('sale-success-modal')">New Sale</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
+
